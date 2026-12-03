@@ -43,50 +43,19 @@ jobs:
             echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
             exit 1
           fi
-      - name: Confirm the single Stream Ward student release
-        id: stream-release
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
-             [[ "$(git rev-parse HEAD^)" == '1407d55b79ae1daf8873bb989e805a2823c33561' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = 'ad051fcc9a6ac323e51f875ad2d6bef770b24d3e921660f864809a413849a337'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - name: Unit tests (Vitest, incl. spec KATs)
-        if: steps.stream-release.outputs.approved != 'true'
         run: npm test
-      - name: Ordinary stream, modeled allocation and published vectors
-        if: steps.stream-release.outputs.approved == 'true'
-        run: npm test -- -t 'round trip|nonce and chain hygiene|AllocTracker|decrypt model|requiredBytes|formatBytes|teaching scope|vector attribution|KAT|byte helpers'
       - name: Build (typecheck gates the build)
         run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Accessibility gate (axe-core, WCAG A/AA, both themes)
-        if: steps.stream-release.outputs.approved != 'true'
         run: npm run test:a11y
-      - name: Check ordinary controls and accessibility
-        if: steps.stream-release.outputs.approved == 'true'
-        run: npm run test:a11y -- pages.spec.ts ordinary-a11y.spec.ts --workers=2
-      - name: Verify the reviewed production output
-        if: steps.stream-release.outputs.approved == 'true'
-        run: |
-          set -euo pipefail
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  dist/.nojekyll
-          84cdb429e59c8f755a9209e8753db93a5ba354615b6b8bbec74235ddbc5b49a0  dist/assets/index-0xeEEVH7.js
-          f71ac663c3140fe5b3b4360f08cd35a9961bf08c4a6dfb9e9a68af67be425023  dist/assets/index-CCBH9Quv.css
-          a280d6956c9f63421fd9b9f17edc87f698bcb644baca5346db2ee7cdf2ca8c91  dist/index.html
-          SHA256
-          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
