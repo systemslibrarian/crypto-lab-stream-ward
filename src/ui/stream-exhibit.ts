@@ -11,7 +11,7 @@
  */
 
 import { ATTACKS, attackById, type AttackId } from '../stream/attacks.js'
-import { bytesEqual, fromUtf8, hexHead, randomBytes } from '../stream/bytes.js'
+import { bytesEqual, concatBytes, fromUtf8, hexHead, randomBytes } from '../stream/bytes.js'
 import { openChained, sealChained, type SealedChained, type VerifyStep } from '../stream/chained.js'
 import { openNaive, sealNaive, type SealedNaive } from '../stream/naive.js'
 import { ATTACK_OUTCOMES, LEDGER, LEDGER_SEGMENTS } from '../stream/payload.js'
@@ -277,9 +277,9 @@ export function initStreamExhibit(): void {
       )
     }
 
-    const expected = LEDGER_SEGMENTS.map(fromUtf8).join('')
-    const got = result.segments.map(fromUtf8).join('')
-    const identical = bytesEqual(new TextEncoder().encode(expected), new TextEncoder().encode(got))
+    const expected = concatBytes(...LEDGER_SEGMENTS)
+    const got = result.plaintext
+    const identical = bytesEqual(expected, got)
     deliveredBox.append(
       h(
         'div',

@@ -183,7 +183,7 @@ export function initMemoryExhibit(): void {
 
   function resetPanels(): void {
     cancelAnimationFrame(frame)
-    runBtn.disabled = false
+    runBtn.removeAttribute('aria-disabled')
     for (const p of [oneShot, chunked]) {
       p.status.textContent = 'Idle — press “Run both decrypts”.'
       p.status.classList.remove('is-oom', 'is-ok')
@@ -295,6 +295,7 @@ export function initMemoryExhibit(): void {
   }
 
   function run(): void {
+    if (runBtn.hasAttribute('aria-disabled')) return
     cancelAnimationFrame(frame)
     const { fileBytes, chunkBytes, ramLimitBytes } = readInputs()
     const runOne = simulateOneShot(fileBytes, ramLimitBytes, chunkBytes)
@@ -325,7 +326,7 @@ export function initMemoryExhibit(): void {
       finalise(oneShot, runOne)
       finalise(chunked, runMany)
       summarise(runOne, runMany)
-      runBtn.disabled = false
+      runBtn.removeAttribute('aria-disabled')
     }
 
     if (prefersReducedMotion()) {
@@ -333,7 +334,7 @@ export function initMemoryExhibit(): void {
       return
     }
 
-    runBtn.disabled = true
+    runBtn.setAttribute('aria-disabled', 'true')
     const started = performance.now()
     const step = (now: number) => {
       const u = Math.min(1, (now - started) / RUN_MS)

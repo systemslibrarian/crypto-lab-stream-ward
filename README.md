@@ -163,7 +163,7 @@ transmitted. There is no backend.
 ## Real-World Usage
 
 - **libsodium** — `crypto_secretstream_xchacha20poly1305_*`, the construction this demo is
-  modelled on. It additionally ratchets the key, which Stream Ward does not.
+  modelled on. Its implementation automatically rekeys before its internal counter can repeat under the old key. Stream Ward keeps its session key for the illustrative stream.
 - **age** — the file encryption tool; its payload is ChaCha20-Poly1305 in 64 KiB chunks with
   a final-chunk marker.
 - **Tink** — `StreamingAead` (AES-GCM-HKDF-Streaming, AES-CTR-HMAC-Streaming).

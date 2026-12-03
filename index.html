@@ -191,8 +191,7 @@
       <section class="card intro" aria-labelledby="intro-h">
         <h2 id="intro-h">What is this?</h2>
         <p>
-          Authenticated encryption gives you one tag — one short fingerprint — that proves a message came from someone
-          holding the key and was not altered. Trusted plaintext release must wait until the whole-message tag
+          Authenticated encryption provides cryptographic assurance that the ciphertext and its supplied context verify under the shared key. Any holder of that key can make a valid tag, so verification cannot identify which holder sent the message. Trusted plaintext release must wait until the whole-message tag
           verifies. A one-shot buffer API can run out of RAM on a 10&nbsp;GiB video; staged storage or an
           authenticate-then-decrypt reread can bound RAM instead, at an I/O and latency cost. Per-segment
           authentication also permits earlier trusted release of each segment.
@@ -510,7 +509,7 @@ chain[i+1] = SHA-256( DOMAIN ‖ "chain" ‖ chain[i] ‖ LE64(i) ‖ ct[i] )</p
                 <strong>Not production crypto.</strong> This is a teaching demo. Use libsodium's
                 <code>crypto_secretstream_xchacha20poly1305</code>, or an age/Tink streaming AEAD.
               </li>
-              <li>No rekeying: a real secretstream ratchets its key so one stream can outlive its nonce space.</li>
+              <li>This teaching construction keeps one key for the stream. <a href="https://doc.libsodium.org/secret-key_cryptography/secretstream#rekeying">Libsodium secretstream</a> automatically rekeys before its internal counter can repeat under the old key. Other streaming formats set their own limits.</li>
               <li>No random access — chaining is strictly sequential by design. Seekable formats need a different tree.</li>
               <li>Nothing about traffic analysis: segment sizes and counts leak, and this demo does not pad them.</li>
               <li>The key is generated per page load, held in memory only, and never stored or transmitted.</li>
@@ -525,13 +524,12 @@ chain[i+1] = SHA-256( DOMAIN ‖ "chain" ‖ chain[i] ‖ LE64(i) ‖ ct[i] )</p
           <div>
             <dt>AEAD</dt>
             <dd>
-              Authenticated Encryption with Associated Data. Encrypts a message and produces a tag proving it was not
-              altered. "Associated data" is extra context that is authenticated but not encrypted.
+              Authenticated Encryption with Associated Data. It encrypts a message and authenticates the ciphertext and its supplied context under the shared key. Associated data is authenticated and remains visible.
             </dd>
           </div>
           <div>
             <dt>Poly1305 tag</dt>
-            <dd>The 16-byte authenticator. If one bit of the ciphertext, nonce, key or associated data differs, it fails.</dd>
+            <dd>The 16-byte authenticator. The verifier rejects a tag mismatch. For someone without the key, the assurance against producing a valid tag for altered inputs is bounded and depends on correct nonce use.</dd>
           </div>
           <div>
             <dt>Nonce</dt>

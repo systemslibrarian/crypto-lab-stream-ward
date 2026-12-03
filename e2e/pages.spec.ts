@@ -28,9 +28,7 @@ test('loads under the project subpath with no failed requests', async ({ page })
   await expect(page.locator('#verdict')).toHaveClass(/is-pass/)
 
   await page.locator('#run-memory').click()
-  await page.waitForFunction(() => !(document.getElementById('run-memory') as HTMLButtonElement).disabled, null, {
-    timeout: 15_000,
-  })
+  await expect(page.locator('#run-memory')).toBeEnabled({ timeout: 15_000 })
 
   expect(failures).toEqual([])
 })
@@ -113,4 +111,28 @@ test('changing a setting retires an animated memory run', async ({ page }) => {
   await run.click()
   await page.clock.runFor(6000)
   await expect(page.locator('#status-chunked')).toContainText('32,897 bytes')
+})
+
+test('the ordinary fixture verdict measures the exact UTF-8 bytes in both modes', async ({ page }) => {
+  await page.goto('./')
+  const expected = '256 of 256 bytes identical'
+  await expect(page.locator('#delivered')).toContainText(expected)
+  await page.locator('#mode-naive').check()
+  await expect(page.locator('#delivered')).toContainText(expected)
+})
+
+test('keyboard focus stays on the run control while the memory model animates', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.clock.install()
+  await page.goto('./')
+  const run = page.locator('#run-memory')
+  await run.focus()
+  await run.press('Enter')
+  await expect(run).toBeDisabled()
+  await expect(run).toBeFocused()
+  await run.press('Enter')
+  await page.clock.runFor(6000)
+  await expect(run).toBeEnabled()
+  await expect(run).toBeFocused()
+  await expect(page.locator('#memory-verdict')).toContainText('131,201 bytes')
 })
