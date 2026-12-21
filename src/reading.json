@@ -1,0 +1,18 @@
+[
+  {
+    "label": "AES-GCM primitive",
+    "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
+    "doi": "10.6028/NIST.SP.800-38D",
+    "catalogId": "CL11469",
+    "checkedUtc": "2026-12-21",
+    "note": "The primitive specification for the lab’s encrypted data records."
+  },
+  {
+    "citation": "Y. Nir, A. Langley. ChaCha20 and Poly1305 for IETF Protocols. RFC 8439, 2018.",
+    "doi": "10.17487/RFC8439",
+    "catalogId": "CL18605",
+    "checkedUtc": "2026-12-21",
+    "label": "ChaCha20-Poly1305 comparison",
+    "note": "The IETF primitive profile referenced in the streaming-encryption comparison."
+  }
+]
