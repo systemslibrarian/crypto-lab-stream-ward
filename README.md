@@ -39,6 +39,9 @@ This demo builds both sides:
 - **Naive split**, the deliberately-broken control. Same cipher, unique nonces per chunk,
   no chaining. It is never the default and is marked broken wherever it appears.
 
+In the [Challenge](#challenge-remove-a-line-in-python), students attack the naive split with their
+own Python program and measure how often the attack works. Both verifiers judge every answer.
+
 **Security model.** The attacker sees the ciphertext and can delete or rearrange whole
 frames. They do not have the key and never modify bytes inside a frame — if rearranging
 intact, individually-valid ciphertexts is enough to change what the application reads, the
@@ -95,6 +98,51 @@ ordering and completeness, nothing more.
 4. **Scorecard.** A 3 × 2 grid — three attacks against both constructions — that fills in
    with what the verifier actually reported for each combination you ran. Nothing in it is
    pre-written.
+5. **Challenge** (real crypto). Two exercises in which a student's own Python program changes a
+   sealed batch of payments. Each run plays 10 to 20 fresh games and shows the success rate.
+
+---
+
+## Challenge: Remove a Line in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-stream-ward/#challenge) lets
+students write and run Python in the page. It has two exercises, both at beginner level. A batch
+has 13 lines, and every line is sealed as one segment. One line is a HOLD line. It tells the bank
+not to pay one account.
+
+| Exercise | What is special about the batch | What the other lines must do |
+| --- | --- | --- |
+| Remove the HOLD line | an END line closes the batch | all 12 arrive, once each and in the same order |
+| Get past numbered lines | every line starts with its own number, inside the encryption, and there is no END line | their numbers count 00, 01, 02 and so on |
+
+The program receives the stream sealed with the naive split and the length of the HOLD line in
+bytes. It returns the whole changed stream. Every game makes a new key, header, nonces, accounts
+and amounts, and a new place for the HOLD line. A game is won only when all of these are true:
+
+1. The naive verifier accepts the returned stream.
+2. The bank receives no HOLD line.
+3. The other lines follow the rule of the exercise.
+4. The bank receives the payment that the HOLD line stops.
+5. The chained verifier refuses the same change. For this check, the game seals the same batch
+   with the chained construction and changes that stream in the same way.
+
+The two worked solutions should win every game. The starters return the stream unchanged and
+should win none. Two failed attempts should win none either: overwriting the HOLD segment with
+zero bytes, and taking only the HOLD segment out of the numbered batch. A guess that does not look
+at the sizes of the segments wins at most 1 game in 10, because the HOLD line can stand in 10
+places. An exception, a wrong return type or a timeout stops the run as an error and is never
+counted as a win.
+
+The bank in this game reads the whole batch before it pays. This is different from Exhibit 3, so
+moving the HOLD line behind its payment is accepted by the naive verifier but does not win.
+
+The verifiers are the ones that the exhibits use, in `src/stream/`. The rules of the game are in
+`src/challenge/held-payment.ts`. Python runs in the browser with Pyodide, which is served from
+this site and is loaded only when the first run starts.
+
+**Python kit.** The panel links to `stream-ward-python-kit.zip`, which plays the same games on
+your own computer. It needs Python 3.10 or newer and nothing else. Its source is in
+[`python/`](python/), with its own [README](python/README.md).
 
 ---
 
@@ -130,7 +178,7 @@ ceiling while the chunked meter holds at 128 KiB; switch between the chained and
 constructions; fire all three attacks under each; and watch the scorecard fill in with the
 verifier's own answers. Everything below Exhibit 1 is real cryptography running in your
 browser. The key is generated per page load, held in memory only, and never stored or
-transmitted. There is no backend.
+transmitted. The Challenge makes a new key for every game. There is no backend.
 
 ---
 
@@ -182,9 +230,10 @@ cd crypto-lab-stream-ward
 npm install
 npm run dev          # http://localhost:5173/crypto-lab-stream-ward/
 
-npm test             # 84 unit tests, including 8 spec KATs
+npm test             # 96 unit tests, including 8 spec KATs, and 12 Python kit tests
 npm run build        # typecheck + production build
 npm run test:a11y    # WCAG 2.1 AA gate against the production build, both themes
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
 ```
 
 The a11y gate needs the Playwright browser once: `npx playwright install --with-deps chromium`.
@@ -204,7 +253,7 @@ The a11y gate needs the Playwright browser once: `npx playwright install --with-
 
 ## Build & Verify
 
-**84 unit tests (Vitest), 8 of them spec KATs**, run in CI before anything is built:
+**96 unit tests (Vitest), 8 of them spec KATs and 12 for the Challenge**, run in CI before anything is built:
 
 | KAT | Source |
 | --- | --- |
@@ -226,11 +275,26 @@ nonce and chain hygiene, strict wire parsing, and the attack surface:
 - The memory model is tested as a model: the allocation ledger's invariants, one-shot's 2×
   peak, chunked's flat peak across a 10,000× range of file sizes, and both OOM paths.
 
+**Challenge tests.**
+
+- **12 tests for the Python kit**, which has its own separate Python version of both verifiers.
+  They include the published examples in `draft-irtf-cfrg-xchacha-03` §2.2.1 and §A.3.1.
+- **12 browser tests** in `e2e/challenge.spec.ts`. They run real Python in the page, and they check
+  the finished panel for accessibility problems at three screen widths.
+- **52 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one changes
+  the production build and makes a named test fail. The measured hashes are in
+  `mutation-evidence-challenge.json`.
+
+`python/fixtures/held-payment.json` holds two sealed batches that the page and the kit must both
+judge in the same way. They were made with libsodium and Python's `hashlib`, not with this lab's
+code.
+
 **Accessibility gate.** `npm run test:a11y` runs `@axe-core/playwright` against the
 production build in **both** themes, driving the page through every result state first —
 the OOM run, both constructions, all three attacks under each, and the filled scorecard —
 because an unscanned state is an ungated state. Zero WCAG 2.1 A/AA violations, and the
-GitHub Pages deploy is blocked if that ever stops being true.
+GitHub Pages deploy is blocked if that ever stops being true. The gate also scans the Challenge
+after a finished run and after an error, in the dark theme that the page uses.
 
 **Deploy.** GitHub Actions (`.github/workflows/deploy.yml`): `npm ci` → unit tests → build
 (the typecheck rides inside it) → Playwright browser → a11y gate → Pages. Vite `base` is
@@ -241,8 +305,8 @@ under the project subpath.
 
 ## Performance
 
-All cryptography runs in the browser on a six-segment, ~250-byte message, so sealing and
-verifying are instantaneous — this demo is not a benchmark, and no timing claim is made.
+In the exhibits, all cryptography runs in the browser on a six-segment, ~250-byte message, so
+sealing and verifying are instantaneous — this demo is not a benchmark, and no timing claim is made.
 The memory exhibit does walk its allocation ledger for real: at 10 GiB with 64 KiB segments
 that is 163,840 loop iterations and 327,681 tracked allocations, completing in a few
 milliseconds. The animation length is a fixed 3.4 seconds chosen for legibility and measures

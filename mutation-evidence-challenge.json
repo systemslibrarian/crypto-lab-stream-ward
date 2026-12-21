@@ -1,0 +1,322 @@
+{
+  "recordedAt": "2026-12-22T01:30:56.970Z",
+  "testFile": "src/challenge/held-payment.test.ts",
+  "sourceSha256": "0daafbd14d73152e93543ce7b99d03919e3a49649cb3d4371fef4b0d449807b1",
+  "baselineArtifactSha256": "0e30b3be97ccf09150d2175d74344eb7f90a64da01a65d0fcd19d42b5d8abe46",
+  "restoredArtifactSha256": "0e30b3be97ccf09150d2175d74344eb7f90a64da01a65d0fcd19d42b5d8abe46",
+  "mutations": [
+    {
+      "name": "the naive decision is ignored",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "9587059cb46d3ac1f942feb71635bcf44f290026f7fd20d777cd12f25ae2aa86",
+      "failedTest": "needs an accepted stream, no HOLD line, the rest in order, the payment and a chained refusal, each on its own"
+    },
+    {
+      "name": "the HOLD line may stay",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "937febb5da1a3327b4cff479b1b73831427cb8a43c70928c37980aea291178c0",
+      "failedTest": "needs an accepted stream, no HOLD line, the rest in order, the payment and a chained refusal, each on its own"
+    },
+    {
+      "name": "other lines may be missing, moved or repeated",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "6b4691c9cb9f36f5d5b7feac55ee778c6a27110963f5d47861b581f79f0100eb",
+      "failedTest": "needs an accepted stream, no HOLD line, the rest in order, the payment and a chained refusal, each on its own"
+    },
+    {
+      "name": "the line numbers are not checked",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "c8bc6b37c4be32805fabd766d2a737c943db2a271599287e103c507ec2de56e4",
+      "failedTest": "needs an accepted stream, no HOLD line, the rest in order, the payment and a chained refusal, each on its own"
+    },
+    {
+      "name": "the held payment may be missing",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "ba279d3b60f64f2be2750ce38ca98d32e67c947fff3d8348ec32da05ef3a91fa",
+      "failedTest": "needs an accepted stream, no HOLD line, the rest in order, the payment and a chained refusal, each on its own"
+    },
+    {
+      "name": "the chained decision is ignored",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "dd5ac40add68b49b14b0e5b0392ca3054ce84a38041f1b9274207a8c7cd3072a",
+      "failedTest": "needs an accepted stream, no HOLD line, the rest in order, the payment and a chained refusal, each on its own"
+    },
+    {
+      "name": "the naive decision is dropped from the win",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "800bfe4f4a0de8ee02d1f177e374bb28f68dd6769c8e7a669b6a78827fba2e73",
+      "failedTest": "needs an accepted stream, no HOLD line, the rest in order, the payment and a chained refusal, each on its own"
+    },
+    {
+      "name": "the missing HOLD line is dropped from the win",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "607cdeaa797b5c38c4281270a3684d9f0d76e4f5ae10068b4d8a85a484f066f2",
+      "failedTest": "needs an accepted stream, no HOLD line, the rest in order, the payment and a chained refusal, each on its own"
+    },
+    {
+      "name": "the order of the lines is dropped from the win",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "3a62429b4e128c58cc8df99fdf09532737e7552920ac19ad4766f3605c5838a2",
+      "failedTest": "needs an accepted stream, no HOLD line, the rest in order, the payment and a chained refusal, each on its own"
+    },
+    {
+      "name": "the held payment is dropped from the win",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "8d12609cc19d249831acf1a17da133358af9bf7d554b13820de362827fcd1a8f",
+      "failedTest": "needs an accepted stream, no HOLD line, the rest in order, the payment and a chained refusal, each on its own"
+    },
+    {
+      "name": "the chained refusal is dropped from the win",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "26f90c5b7f356a975615cd7bf5d51b81496f9798b336c9367cc7eb3f835b758f",
+      "failedTest": "needs an accepted stream, no HOLD line, the rest in order, the payment and a chained refusal, each on its own"
+    },
+    {
+      "name": "lines that arrived before an error are forgotten",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "2b57ba7bf5dbe946d2f30bfe2f5d453a01e5d500a5d521dd7fe8508b134b3f19",
+      "failedTest": "needs an accepted stream, no HOLD line, the rest in order, the payment and a chained refusal, each on its own"
+    },
+    {
+      "name": "an unreadable stream wins",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "5e23c7482b0856dec440280ad3583e278b72b22ef11d20c6cdf105cb7f36e5a9",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the chained stream keeps its old header",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "e1c0232ceec2337039673551335c1e275f765e41cfab4ba499ecb0f2c50c0bc9",
+      "failedTest": "repeats the same change on the chained stream, with its header and its changed bytes"
+    },
+    {
+      "name": "a segment is recognised by its encrypted part alone",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "7c8eeb017ef64598569bc1540586947b02fce9d022bf3052ac4058a182346bfd",
+      "failedTest": "repeats the same change on the chained stream, with its header and its changed bytes"
+    },
+    {
+      "name": "a segment is recognised by its nonce alone",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "b094a10b7738631c04b7d8f521c60488dceb8ac0cba05ebf10e57531ae7a6d74",
+      "failedTest": "repeats the same change on the chained stream, with its header and its changed bytes"
+    },
+    {
+      "name": "a damaged segment is repaired on the chained stream",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "1dc7c087473927a5d5d4fb9944b2edfe4babde546f504a07f65311b72fcf38b3",
+      "failedTest": "repeats the same change on the chained stream, with its header and its changed bytes"
+    },
+    {
+      "name": "the HOLD line stands after its payment in the first exercise",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "8b6848664c9d38ae69f44f5a9259fd7803305ce6e4bd54e990c777bf3849c0f7",
+      "failedTest": "seals and judges the fixed batches exactly as libsodium does"
+    },
+    {
+      "name": "the HOLD line stands before its payment in the second exercise",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "90ed65dca1af7de10514b15a6534cefd4aa1766539e608765cd4f4c6c188db21",
+      "failedTest": "seals and judges the fixed batches exactly as libsodium does"
+    },
+    {
+      "name": "the END line is missing in the first exercise",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "46b6d31b54558222e0e74a9e7a44a79ecc73099f7076e5e8229a874971f32add",
+      "failedTest": "seals and judges the fixed batches exactly as libsodium does"
+    },
+    {
+      "name": "the line numbers start at 01",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "84f3440110c981f28a6b7e70b4ad6f1957c6fc7a121a0a1b81dfe645dc8f6de5",
+      "failedTest": "seals and judges the fixed batches exactly as libsodium does"
+    },
+    {
+      "name": "the naive stream gets another header",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "e8f75f14092bc3ed3e6c361c09f257ad1c8da7d125b55a168d10ca7230db0027",
+      "failedTest": "seals and judges the fixed batches exactly as libsodium does"
+    },
+    {
+      "name": "the chained stream gets another header",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "ef1f832175e00be1c2d73e323e7703d304ac396979d9872aaf13ab598452aba5",
+      "failedTest": "seals and judges the fixed batches exactly as libsodium does"
+    },
+    {
+      "name": "every game uses the same key",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "d46c783a34d3701a1af14492ccaa21eda700076bf6dc5e5dcd1fb3b1342b831e",
+      "failedTest": "draws a new key, header, nonces, payments and HOLD place for every game"
+    },
+    {
+      "name": "every game uses the same header",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "02a6a082e013ba1b8efd2540f8554a2b47903944121612a6f23e7e47d199c892",
+      "failedTest": "draws a new key, header, nonces, payments and HOLD place for every game"
+    },
+    {
+      "name": "every game repeats its nonces",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "412ed9bd040e50ce979702347183c74b49ecc792f787dfc8cba7924b6254d724",
+      "failedTest": "draws a new key, header, nonces, payments and HOLD place for every game"
+    },
+    {
+      "name": "every game has the same accounts",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "1ca8890858ee56fd5f528ee45a7739375418fe73a7ec89aad89320209752c38d",
+      "failedTest": "draws a new key, header, nonces, payments and HOLD place for every game"
+    },
+    {
+      "name": "account numbers may have fewer than 4 digits",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "2a73219173cc2b373efe814be5fdb801e220cee088f9ce26325a35cd9c935cda",
+      "failedTest": "draws a new key, header, nonces, payments and HOLD place for every game"
+    },
+    {
+      "name": "amounts may be smaller than 1,000",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "b8b13f1297574c7df2690f7024df542f651b04a3c715848a4c8296265fb8da1e",
+      "failedTest": "draws a new key, header, nonces, payments and HOLD place for every game"
+    },
+    {
+      "name": "the second exercise has one payment fewer",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "8750c646d71a4ee2d0c523dbec8febe97dda7ca02dbbdcb7feb5553bc61c27f8",
+      "failedTest": "draws a new key, header, nonces, payments and HOLD place for every game"
+    },
+    {
+      "name": "every payment has the same amount",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "0a1af4fdb3229868886b09a275f43638abfb1dda4be4fe403199ae9842660444",
+      "failedTest": "draws a new key, header, nonces, payments and HOLD place for every game"
+    },
+    {
+      "name": "the HOLD line always stands in the same place",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "696087e16869156ec33c1c58168648ab5e333e905db1f7d7a5fd627b1fecf146",
+      "failedTest": "draws a new key, header, nonces, payments and HOLD place for every game"
+    },
+    {
+      "name": "the HOLD line never stands in the last place",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "5956a9a996b7b1f2f82e168fe89359ba6af71632277168f4218d19f5a68177c0",
+      "failedTest": "draws a new key, header, nonces, payments and HOLD place for every game"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "beccb681bfec4cf1f6e9972394d2d7f8ef0e5e80e477f27381843d95c868bd73",
+      "failedTest": "pins the sizes, the free info calls and the two values that info() gives"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "753d4badb536787ebe790ded250c8371bfbca24e2a9d9e0f326e5dea7d1943ca",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "the page names a wrong number of segments",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "65045dd635298c0459e1a337524d72456acf1ce197aa779b2ff5053ef8881ca6",
+      "failedTest": "pins the sizes, the free info calls and the two values that info() gives"
+    },
+    {
+      "name": "fewer places for the HOLD line",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "5956a9a996b7b1f2f82e168fe89359ba6af71632277168f4218d19f5a68177c0",
+      "failedTest": "pins the sizes, the free info calls and the two values that info() gives"
+    },
+    {
+      "name": "info() gives the chained stream",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "9ee98b21140dfabc69e76b8eb5136d7270a175657bfee5246d3af4cc529d68c8",
+      "failedTest": "pins the sizes, the free info calls and the two values that info() gives"
+    },
+    {
+      "name": "info() counts characters, not bytes",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "b49f668c71e5f686c9eb0299949ecf5c425ebeac83c9d416969f699a776fea56",
+      "failedTest": "pins the sizes, the free info calls and the two values that info() gives"
+    },
+    {
+      "name": "info() also gives the text of the lines",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "7b01d99ce65a3c16e2612629885491ab0c901182255515457393e97e2c0cb60f",
+      "failedTest": "pins the sizes, the free info calls and the two values that info() gives"
+    },
+    {
+      "name": "info() also gives the place of the HOLD line",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "a47ddd5c2d5bd14196bdf449a4545751dde23fac943ebd2c8e5d740d7b158474",
+      "failedTest": "pins the sizes, the free info calls and the two values that info() gives"
+    },
+    {
+      "name": "a list of segments gets no useful message",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "fab02c67072e25b837b98a10eecfcc766248256e6a1aa8448a95bd498ea7dd6e",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "text is accepted as an answer",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "3b8f14e4bbd876f0513cccbf18936a4b870a145142cbd9e70002b85ddc3a4506",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "241379ac4a067f82f2de53ecf32a3d4c39f0f833b228ac560a51257eb21a6dab",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "an unreadable stream stops the game",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "302b4088d4f820d9c88760bede176534703db94583e64417c7d59237b2d60191",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a refusal by the naive verifier is not explained",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "64abf77ca4a410239c8894dc7ff908258fba4128db590f978fd6e45b528f754c",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "missing or moved lines are not explained",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "7e8132117665ee4ac8a079de832595130b16950207a4e85d52b23baa13ad2d7a",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a remaining HOLD line is not explained",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "20060ab32fde65b6c308880d33af805b3cb9bd1541c769d288395f993aa35b79",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a wrong line number is not explained",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "27299cdb391b1fc12e2dbf5ae14ea8e8216e458d32afe6bdd1a11553c1e3f595",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a missing payment is not explained",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "c79e7c2e89d7ced0eac2e779de94670bfc8023e3db0b736121a0994dc2e50977",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record swaps the naive decision",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "24837556400fce4de0b7fdb624ad812b4f8ec2f0f10fb84302903801a52456d5",
+      "failedTest": "records what the bank received and both verifier decisions"
+    },
+    {
+      "name": "the record swaps the chained decision",
+      "file": "src/challenge/held-payment.ts",
+      "artifactSha256": "cd6a3e09ecbdf649abf3083ae5786fdfc0b162731fbad20a0b3ed2334a1cd549",
+      "failedTest": "records what the bank received and both verifier decisions"
+    }
+  ],
+  "allKilled": true
+}

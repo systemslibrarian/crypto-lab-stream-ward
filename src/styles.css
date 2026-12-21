@@ -1092,6 +1092,53 @@ td.is-alarm {
   }
 }
 
+/* ── Student Challenge (the shared panel brings its own stylesheet) ───────── */
+#app > .challenge-callout {
+  margin: 0 0 1.4rem;
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--accent) 10%, var(--panel));
+}
+.challenge-callout a {
+  font-weight: 700;
+}
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--panel-2);
+  --student-surface: var(--panel);
+  --student-surface-2: var(--panel-2);
+  --student-surface-3: var(--border);
+  --student-border: var(--border);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--panel-2);
+  --student-ok: var(--ok);
+  --student-ok-bg: color-mix(in oklab, var(--ok) 9%, var(--panel-2));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warn);
+  --student-warning-bg: color-mix(in oklab, var(--warn) 9%, var(--panel-2));
+  --student-alarm: var(--bad);
+  --student-alarm-bg: color-mix(in oklab, var(--bad) 9%, var(--panel-2));
+  --student-alarm-ink: var(--text);
+  --student-mono: var(--mono);
+  --student-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* The same width, edges and spacing as the cards above it. */
+  width: calc(100% - 2 * clamp(0.9rem, 3vw, 2rem));
+  max-width: 1056px;
+  margin: 0 auto 1.4rem;
+  padding: clamp(1rem, 2.6vw, 1.6rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  /* Keep the heading below the sticky top bar when a link opens the panel. */
+  scroll-margin-top: 5rem;
+}
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);

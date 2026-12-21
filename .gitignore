@@ -6,3 +6,4 @@ playwright-report/
 *.local
 .DS_Store
 chat.md
+__pycache__/

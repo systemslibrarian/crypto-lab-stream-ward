@@ -53,7 +53,6 @@ export const NARROW = { width: 380, height: 800 }
  * wait gives up rather than throwing.
  */
 export async function settle(page: Page): Promise<void> {
-  await page.waitForLoadState('networkidle').catch(() => undefined)
   await page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))))
   await page
     .evaluate(async () => {
@@ -78,6 +77,10 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme)
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
   await expect(page.locator('#app')).toBeVisible()
+  // Wait for the network here, once, and not in `settle`. The Challenge runs Python in a sandboxed
+  // frame, and Playwright never reports the page as idle again after that. The wait has no limit,
+  // so a scan after a Challenge run would hang.
+  await page.waitForLoadState('networkidle').catch(() => undefined)
   await settle(page)
 }
 
@@ -245,6 +248,18 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.locator('#atk-reset').click()
   await page.locator('#mode-chained').check()
   await scanAt('reset to the shipped defaults')
+
+  // --- the Challenge: every folded part open, once finished and once stopped on an error ---
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click()
+  await page.locator('#student-load-worked').click()
+  await page.locator('#student-run').click()
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 })
+  await expect(page.locator('#student-wins')).toHaveText('10')
+  await scanAt('Challenge: finished run')
+  await page.locator('#student-code').fill('def forge(oracle) -> bytes:\n    raise RuntimeError("stopped on purpose")\n')
+  await page.locator('#student-run').click()
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 })
+  await scanAt('Challenge: stopped run')
 }
 
 /** Move a range input with real key events, so its `input` listeners fire. */
