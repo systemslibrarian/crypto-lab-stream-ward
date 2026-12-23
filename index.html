@@ -167,6 +167,7 @@
     else dedupeBanner();
   })();
 </script>
+    <div class="page-column">
     <main id="app">
       <header class="cl-hero">
         <div class="cl-hero-main">
@@ -210,8 +211,18 @@
         </p>
       </section>
 
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> The RAM ceiling</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> The chain</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Break it yourself</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Scorecard</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">05</span> Challenge</a></li>
+        </ol>
+      </nav>
+
       <!-- ── Exhibit 1 ─────────────────────────────────────────────────────── -->
-      <section class="card" aria-labelledby="mem-h">
+      <section id="exhibit-1" class="card exhibit" aria-labelledby="mem-h">
         <div class="exhibit-head">
           <span class="exhibit-num">Exhibit 1</span>
           <h2 id="mem-h">The RAM ceiling</h2>
@@ -344,7 +355,7 @@
       </section>
 
       <!-- ── Exhibit 2 ─────────────────────────────────────────────────────── -->
-      <section class="card" aria-labelledby="chain-h">
+      <section id="exhibit-2" class="card exhibit" aria-labelledby="chain-h">
         <div class="exhibit-head">
           <span class="exhibit-num">Exhibit 2</span>
           <h2 id="chain-h">The chain</h2>
@@ -416,7 +427,7 @@ chain[i+1] = SHA-256( DOMAIN ‖ "chain" ‖ chain[i] ‖ LE64(i) ‖ ct[i] )</p
       </section>
 
       <!-- ── Exhibit 3 ─────────────────────────────────────────────────────── -->
-      <section class="card" aria-labelledby="attack-h">
+      <section id="exhibit-3" class="card exhibit" aria-labelledby="attack-h">
         <div class="exhibit-head">
           <span class="exhibit-num">Exhibit 3</span>
           <h2 id="attack-h">Break it yourself</h2>
@@ -447,7 +458,7 @@ chain[i+1] = SHA-256( DOMAIN ‖ "chain" ‖ chain[i] ‖ LE64(i) ‖ ct[i] )</p
       </section>
 
       <!-- ── Exhibit 4 ─────────────────────────────────────────────────────── -->
-      <section class="card" aria-labelledby="matrix-h">
+      <section id="exhibit-4" class="card exhibit" aria-labelledby="matrix-h">
         <div class="exhibit-head">
           <span class="exhibit-num">Exhibit 4</span>
           <h2 id="matrix-h">Scorecard</h2>
@@ -593,6 +604,7 @@ chain[i+1] = SHA-256( DOMAIN ‖ "chain" ‖ chain[i] ‖ LE64(i) ‖ ct[i] )</p
 <footer class="scripture-footer">
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
+    </div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>
