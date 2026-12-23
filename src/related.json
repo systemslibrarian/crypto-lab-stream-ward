@@ -1,0 +1,8 @@
+[
+  { "id": "chacha20-stream", "title": "ChaCha20 Stream" },
+  { "id": "poly1305-mac", "title": "Poly1305 MAC" },
+  { "id": "nonce-guard", "title": "Nonce Guard" },
+  { "id": "hpke-envelope", "title": "HPKE Envelope" },
+  { "id": "ratchet-wire", "title": "Ratchet Wire" },
+  { "id": "sector-vault", "title": "Sector Vault" }
+]

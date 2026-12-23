@@ -3,28 +3,6 @@
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
-      "catalogId": "CL11469",
-      "catalogRowAtCheck": 35035,
-      "doi": "10.6028/NIST.SP.800-38D",
-      "crossrefDoi": "10.6028/nist.sp.800-38d",
-      "title": [
-        "Recommendation for block cipher modes of operation :"
-      ],
-      "subtitle": [
-        "GaloisCounter Mode (GCM) and GMAC"
-      ],
-      "authors": [
-        "M J Dworkin"
-      ],
-      "editors": [],
-      "year": 2007,
-      "publisher": "National Institute of Standards and Technology",
-      "crossrefPages": null,
-      "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
-      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
-      "note": "Crossref splits title/subtitle and omits the slash in GaloisCounter; the visible title follows the official NIST publication title."
-    },
-    {
       "doi": "10.17487/RFC8439",
       "crossrefDoi": "10.17487/rfc8439",
       "title": "ChaCha20 and Poly1305 for IETF Protocols",
@@ -40,6 +18,118 @@
       "catalogId": "CL18605",
       "catalogRowAtCheck": 43638,
       "citation": "Y. Nir, A. Langley. ChaCha20 and Poly1305 for IETF Protocols. RFC 8439, 2018."
+    },
+    {
+      "doi": "10.1007/11502760_3",
+      "title": "The Poly1305-AES Message-Authentication Code",
+      "authors": [
+        "Daniel J. Bernstein"
+      ],
+      "year": 2005,
+      "venue": "Fast Software Encryption (FSE 2005)",
+      "publisher": "Springer Science+Business Media",
+      "pages": "32-49",
+      "officialSource": "https://doi.org/10.1007/11502760_3",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11502760_3",
+      "catalogId": "CL10182",
+      "citation": "Daniel J. Bernstein. The Poly1305-AES Message-Authentication Code. Fast Software Encryption (FSE 2005), pp. 32–49, 2005.",
+      "checkedUtc": "2026-12-23",
+      "note": "Title, year, first author and DOI match catalog row CL10182. OpenAlex has no abstract; the note stays at what the title says and at how this lab uses Poly1305."
+    },
+    {
+      "doi": "10.1007/978-3-662-47989-6_24",
+      "title": "Online Authenticated-Encryption and its Nonce-Reuse Misuse-Resistance",
+      "authors": [
+        "Viet Tung Hoang",
+        "Reza Reyhanitabar",
+        "Phillip Rogaway",
+        "Damian Vizár"
+      ],
+      "year": 2015,
+      "venue": "Advances in Cryptology – CRYPTO 2015",
+      "publisher": "Springer Science+Business Media",
+      "pages": "493-517",
+      "officialSource": "https://doi.org/10.1007/978-3-662-47989-6_24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-47989-6_24",
+      "catalogId": "CL960",
+      "citation": "Viet Tung Hoang, Reza Reyhanitabar, Phillip Rogaway, Damian Vizár. Online Authenticated-Encryption and its Nonce-Reuse Misuse-Resistance. Advances in Cryptology – CRYPTO 2015, pp. 493–517, 2015.",
+      "checkedUtc": "2026-12-23",
+      "note": "Title, year, first author and DOI match catalog row CL960. OpenAlex has no abstract; the note stays at the title and at the OpenAlex abstract of 10.1145/3372297.3417273, which names this paper's framework of nonce-based online authenticated encryption."
+    },
+    {
+      "doi": "10.1007/978-3-319-29485-8_4",
+      "title": "From Stateless to Stateful: Generic Authentication and Authenticated Encryption Constructions with Application to TLS",
+      "authors": [
+        "Colin Boyd",
+        "Britta Hale",
+        "Stig Frode Mjølsnes",
+        "Douglas Stebila"
+      ],
+      "year": 2016,
+      "venue": "Topics in Cryptology – CT-RSA 2016",
+      "publisher": "Springer Science+Business Media",
+      "pages": "55-71",
+      "officialSource": "https://doi.org/10.1007/978-3-319-29485-8_4",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-29485-8_4",
+      "catalogId": "CL961",
+      "citation": "Colin Boyd, Britta Hale, Stig Frode Mjølsnes, Douglas Stebila. From Stateless to Stateful: Generic Authentication and Authenticated Encryption Constructions with Application to TLS. Topics in Cryptology – CT-RSA 2016, pp. 55–71, 2016.",
+      "checkedUtc": "2026-12-23",
+      "note": "Title, first author and DOI match catalog row CL961; the catalog dates the IACR ePrint 2015/1150 version (2015), OpenAlex the CT-RSA 2016 proceedings (2016). The DOI record has no abstract; the note was checked against the abstract of the same paper's ePrint record in OpenAlex."
+    },
+    {
+      "doi": "10.1007/978-3-030-25283-0_3",
+      "title": "Secure Channels and Termination: The Last Word on TLS",
+      "authors": [
+        "Colin Boyd",
+        "Britta Hale"
+      ],
+      "year": 2019,
+      "venue": "Progress in Cryptology – LATINCRYPT 2017",
+      "publisher": "Springer Science+Business Media",
+      "pages": "44-65",
+      "officialSource": "https://doi.org/10.1007/978-3-030-25283-0_3",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-25283-0_3",
+      "catalogId": "EP2017-0784",
+      "citation": "Colin Boyd, Britta Hale. Secure Channels and Termination: The Last Word on TLS. Progress in Cryptology – LATINCRYPT 2017, pp. 44–65, 2019.",
+      "checkedUtc": "2026-12-23",
+      "note": "Title, first author and DOI match catalog row EP2017-0784; the catalog dates the IACR ePrint 2017/784 version (2017), OpenAlex the LATINCRYPT 2017 proceedings, published in 2019. OpenAlex has no abstract; the note stays at the title."
+    },
+    {
+      "doi": "10.48550/arxiv.2312.12422",
+      "title": "Terrapin Attack: Breaking SSH Channel Integrity By Sequence Number Manipulation",
+      "authors": [
+        "Fabian Bäumer",
+        "Marcus Brinkmann",
+        "Jörg Schwenk"
+      ],
+      "year": 2024,
+      "venue": "33rd USENIX Security Symposium (USENIX Security 2024)",
+      "pages": "7463-7480",
+      "officialSource": "https://doi.org/10.48550/arxiv.2312.12422",
+      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.2312.12422",
+      "catalogId": "CL1617",
+      "citation": "Fabian Bäumer, Marcus Brinkmann, Jörg Schwenk. Terrapin Attack: Breaking SSH Channel Integrity By Sequence Number Manipulation. arXiv:2312.12422, 2023; published at the 33rd USENIX Security Symposium, 2024.",
+      "checkedUtc": "2026-12-23",
+      "note": "Title, year and first author match catalog row CL1617, which has no DOI. The published USENIX Security 2024 version has no DOI, so the arXiv DOI is cited; OpenAlex lists the USENIX version as the published version of this work. Note checked against the OpenAlex abstract.",
+      "publishedVersion": "https://www.usenix.org/conference/usenixsecurity24/presentation/b%C3%A4umer"
+    },
+    {
+      "doi": "10.1145/3372297.3417273",
+      "title": "Security of Streaming Encryption in Google's Tink Library",
+      "authors": [
+        "Viet Tung Hoang",
+        "Yaobin Shen"
+      ],
+      "year": 2020,
+      "venue": "Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS 2020)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "243-262",
+      "officialSource": "https://doi.org/10.1145/3372297.3417273",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3372297.3417273",
+      "catalogId": "CL3125",
+      "citation": "Viet Tung Hoang, Yaobin Shen. Security of Streaming Encryption in Google's Tink Library. Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS 2020), pp. 243–262, 2020.",
+      "checkedUtc": "2026-12-23",
+      "note": "Title, year, first author and DOI match catalog row CL3125. Note checked against the OpenAlex abstract."
     }
   ]
 }

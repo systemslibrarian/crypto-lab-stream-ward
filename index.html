@@ -560,24 +560,37 @@ chain[i+1] = SHA-256( DOMAIN ‖ "chain" ‖ chain[i] ‖ LE64(i) ‖ ct[i] )</p
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Specifications and original publications for the constructions and implementation interfaces used in this lab.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>AES-GCM primitive.</strong> Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. The primitive specification for the lab’s encrypted data records.</li>
-      <li role="listitem"><strong>ChaCha20-Poly1305 comparison.</strong> Y. Nir, A. Langley. ChaCha20 and Poly1305 for IETF Protocols. RFC 8439, 2018. <a href="https://doi.org/10.17487/RFC8439" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8439</a>. The IETF primitive profile referenced in the streaming-encryption comparison.</li>
+      <li><strong>Original Poly1305 paper.</strong> Daniel J. Bernstein. The Poly1305-AES Message-Authentication Code. Fast Software Encryption (FSE 2005), pp. 32–49, 2005. <a href="https://doi.org/10.1007/11502760_3" target="_blank" rel="noopener noreferrer">doi:10.1007/11502760_3</a>. Defines the Poly1305 authenticator, there combined with AES, behind every tag in this lab: the one tag over the whole file that Exhibit 1&#39;s one-shot decrypt must wait for, and the 16-byte tag on each segment.</li>
+      <li><strong>ChaCha20-Poly1305 comparison.</strong> Y. Nir, A. Langley. ChaCha20 and Poly1305 for IETF Protocols. RFC 8439, 2018. <a href="https://doi.org/10.17487/RFC8439" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8439</a>. The IETF primitive profile referenced in the streaming-encryption comparison.</li>
+      <li><strong>Online authenticated encryption.</strong> Viet Tung Hoang, Reza Reyhanitabar, Phillip Rogaway, Damian Vizár. Online Authenticated-Encryption and its Nonce-Reuse Misuse-Resistance. Advances in Cryptology – CRYPTO 2015, pp. 493–517, 2015. <a href="https://doi.org/10.1007/978-3-662-47989-6_24" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-47989-6_24</a>. Sets out nonce-based online authenticated encryption, in which a long message is encrypted and checked in pieces as it streams, the setting of Stream Ward; the Tink paper below analyses a deployed streaming format in an extended version of this framework.</li>
+      <li><strong>Replays, reordering and drops.</strong> Colin Boyd, Britta Hale, Stig Frode Mjølsnes, Douglas Stebila. From Stateless to Stateful: Generic Authentication and Authenticated Encryption Constructions with Application to TLS. Topics in Cryptology – CT-RSA 2016, pp. 55–71, 2016. <a href="https://doi.org/10.1007/978-3-319-29485-8_4" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-29485-8_4</a>. Ranks authenticated encryption from protection against forgeries alone up to protection against forgeries, replays, reordering and drops, and shows how sequence numbers lift a scheme up those levels: the naive split stops forgeries only, which is why Reorder and Drop in Exhibit 3 and the first Challenge exercise get through it.</li>
+      <li><strong>Termination of a secure channel.</strong> Colin Boyd, Britta Hale. Secure Channels and Termination: The Last Word on TLS. Progress in Cryptology – LATINCRYPT 2017, pp. 44–65, 2019. <a href="https://doi.org/10.1007/978-3-030-25283-0_3" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-25283-0_3</a>. Takes up termination, how a secure channel ends, with TLS as the example: numbered lines cannot show that a stream was cut short, as the second Challenge exercise shows, and Stream Ward&#39;s authenticated FINAL flag covers that case.</li>
+      <li><strong>Prefix truncation attack on SSH.</strong> Fabian Bäumer, Marcus Brinkmann, Jörg Schwenk. Terrapin Attack: Breaking SSH Channel Integrity By Sequence Number Manipulation. arXiv:2312.12422, 2023; published at the 33rd USENIX Security Symposium, 2024. <a href="https://doi.org/10.48550/arxiv.2312.12422" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.2312.12422</a>. Deletes encrypted packets at the start of an SSH connection without the client or server noticing, because some optional handshake messages are not authenticated and SSH does not reset its sequence numbers when encryption keys take effect: a deployed protocol in which, as with Drop in Exhibit 3, nothing is forged and packets simply go missing.</li>
+      <li><strong>Security of Tink&#39;s streaming encryption.</strong> Viet Tung Hoang, Yaobin Shen. Security of Streaming Encryption in Google&#39;s Tink Library. Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS 2020), pp. 243–262, 2020. <a href="https://doi.org/10.1145/3372297.3417273" target="_blank" rel="noopener noreferrer">doi:10.1145/3372297.3417273</a>. Analyses the multi-user security of the streaming encryption in Tink, one of the libraries this lab recommends over a hand-rolled format, shows that its random nonces and nonce-based key derivation improve the bound, and gives two alternatives that are more robust when randomness fails.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
 
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/">ChaCha20 Stream</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-poly1305-mac/">Poly1305 MAC</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/">Nonce Guard</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hpke-envelope/">HPKE Envelope</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ratchet-wire/">Ratchet Wire</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-sector-vault/">Sector Vault</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
 <footer class="scripture-footer">
-      <p>
-        Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/">crypto-lab-chacha20-stream</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-poly1305-mac/">crypto-lab-poly1305-mac</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/">crypto-lab-nonce-guard</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-hpke-envelope/">crypto-lab-hpke-envelope</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-ratchet-wire/">crypto-lab-ratchet-wire</a>
-      </p>
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
 
