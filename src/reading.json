@@ -45,7 +45,7 @@
     "doi": "10.48550/arxiv.2312.12422",
     "catalogId": "CL1617",
     "checkedUtc": "2026-12-23",
-    "note": "Deletes encrypted packets at the start of an SSH connection without the client or server noticing, because some optional handshake messages are not authenticated and SSH does not reset its sequence numbers when encryption keys take effect: a deployed protocol in which, as with Drop in Exhibit 3, nothing is forged and packets simply go missing."
+    "note": "Deletes encrypted packets at the start of an SSH connection without the client or server noticing, because some optional handshake messages are not authenticated and SSH does not reset its sequence numbers when encryption keys take effect: a deployed protocol in which, as with Drop in Exhibit 3, packets go missing unnoticed."
   },
   {
     "label": "Security of Tink's streaming encryption",
