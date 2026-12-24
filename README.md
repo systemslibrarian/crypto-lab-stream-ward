@@ -230,7 +230,7 @@ cd crypto-lab-stream-ward
 npm install
 npm run dev          # http://localhost:5173/crypto-lab-stream-ward/
 
-npm test             # 96 unit tests, including 8 spec KATs, and 12 Python kit tests
+npm test             # 96 unit tests, including 8 spec KATs, and 19 Python kit tests
 npm run build        # typecheck + production build
 npm run test:a11y    # WCAG 2.1 AA gate against the production build, both themes
 npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
@@ -266,7 +266,7 @@ nonce and chain hygiene, strict wire parsing, and the attack surface:
 
 **Challenge tests.**
 
-- **12 tests for the Python kit**, which has its own separate Python version of both verifiers.
+- **19 tests for the Python kit**, which has its own separate Python version of both verifiers.
   They include the published examples in `draft-irtf-cfrg-xchacha-03` §2.2.1 and §A.3.1.
 - **12 browser tests** in `e2e/challenge.spec.ts`. They run real Python in the page, and they check
   the finished panel for accessibility problems at three screen widths.
