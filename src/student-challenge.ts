@@ -95,7 +95,7 @@ export function mountStreamWardChallenge(panel: HTMLElement): StudentWorkspace {
   return mountStudentWorkspace(panel, {
     exercises: [removeHold, numberedLines],
     kind: 'Forge',
-    level: 'Beginner',
+    level: 'Intermediate',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
     goal: 'Change a sealed stream so that the bank makes a held payment and the naive verifier reports no error.',

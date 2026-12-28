@@ -9,7 +9,7 @@ const program = (path: string): string =>
 
 const LAB = {
   kind: 'Forge',
-  level: 'Beginner',
+  level: 'Intermediate',
   kit: 'stream-ward-python-kit.zip',
   reading: '#further-reading',
   readingItems: 2,

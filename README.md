@@ -106,7 +106,7 @@ ordering and completeness, nothing more.
 ## Challenge: Remove a Line in Python
 
 The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-stream-ward/#challenge) lets
-students write and run Python in the page. It has two exercises, both at beginner level. A batch
+students write and run Python in the page. It has two exercises, both at intermediate level. A batch
 has 13 lines, and every line is sealed as one segment. One line is a HOLD line. It tells the bank
 not to pay one account.
 
